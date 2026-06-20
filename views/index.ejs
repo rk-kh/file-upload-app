@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Upload</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Upload a File</h1>
+    <p class="subtitle">
+      Allowed: images, PDF, Word docs, plain text, CSV &middot; Max size: <%= maxSizeMB %> MB
+    </p>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data" id="upload-form">
+      <label class="drop-zone" for="file-input" id="drop-zone">
+        <span id="drop-zone-text">Click to choose a file or drag it here</span>
+        <input type="file" name="file" id="file-input" required />
+      </label>
+      <button type="submit">Upload</button>
+    </form>
+  </div>
+
+  <script>
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const dropZoneText = document.getElementById('drop-zone-text');
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        dropZoneText.textContent = fileInput.files[0].name;
+      }
+    });
+
+    ['dragover', 'dragleave', 'drop'].forEach((eventName) => {
+      dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        if (eventName === 'dragover') dropZone.classList.add('dragging');
+        if (eventName !== 'dragover') dropZone.classList.remove('dragging');
+      });
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      if (e.dataTransfer.files.length > 0) {
+        fileInput.files = e.dataTransfer.files;
+        dropZoneText.textContent = e.dataTransfer.files[0].name;
+      }
+    });
+  </script>
+</body>
+</html>

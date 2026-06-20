@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Successful</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="success-icon">&#10003;</div>
+    <h1>Upload Successful</h1>
+    <p class="subtitle">Your file was validated and saved to the server.</p>
+
+    <table class="details-table">
+      <tr>
+        <th>Original name</th>
+        <td><%= file.originalName %></td>
+      </tr>
+      <tr>
+        <th>Stored as</th>
+        <td><%= file.storedName %></td>
+      </tr>
+      <tr>
+        <th>File type</th>
+        <td><%= file.mimeType %></td>
+      </tr>
+      <tr>
+        <th>Size</th>
+        <td><%= file.sizeKB %> KB</td>
+      </tr>
+      <tr>
+        <th>Uploaded at</th>
+        <td><%= file.uploadedAt %></td>
+      </tr>
+    </table>
+
+    <a class="button-link" href="/">Upload another file</a>
+  </div>
+</body>
+</html>
